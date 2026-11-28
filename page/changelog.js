@@ -181,7 +181,7 @@ render();
 
 async function hydrateChangelog() {
   try {
-    const resp = await fetch('/changelog', { headers: { Accept: 'application/json' } });
+    const resp = await fetch('/api/changelog', { headers: { Accept: 'application/json' } });
     if (!resp.ok) return;
     const data = await resp.json();
     if (Array.isArray(data?.releases) && data.releases.length > 0) {

@@ -6,7 +6,6 @@
   "outputDirectory": "page",
   "rewrites": [
     { "source": "/conta/:action", "destination": "https://teco-player-profiles.zoboomafoohbo.workers.dev/conta/:action" },
-    { "source": "/jogar", "destination": "/api/jogar" },
-    { "source": "/changelog", "destination": "/api/changelog" }
+    { "source": "/jogar", "destination": "/api/jogar" }
   ]
 }
