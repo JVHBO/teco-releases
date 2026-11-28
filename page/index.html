@@ -1,29 +1,79 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="studio">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TECO! — Bolinha de Gude Arcade | Jogar</title>
-<meta name="description" content="Jogue bolinha de gude em 3D direto no navegador. Entre na roda, dispute rachas e comece sua carreira.">
-<meta name="theme-color" content="#f7f5ed"><link rel="icon" type="image/png" sizes="256x256" href="media/gude.png"><link rel="apple-touch-icon" sizes="512x512" href="media/gude-512.png"><link rel="manifest" href="site.webmanifest">
-<meta property="og:title" content="TECO! — Bolinha de Gude Arcade"><meta property="og:description" content="Jogue bolinha de gude em 3D direto no navegador. Entre na roda, dispute rachas e comece sua carreira."><meta property="og:image" content="https://jogarteco.art/media/gude-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://jogarteco.art/media/gude-512.png">
+<title>TECO! — Bolinha de Gude Arcade | Jogue no Celular e no PC</title>
+<meta name="description" content="Jogue bolinha de gude em 3D direto no navegador — no celular (100% touch) ou no PC, sem instalar. Entre na roda, cace 11 Dinossauros 3D, dispute o ranking global e converse no chat.">
+<meta name="theme-color" content="#0d1117"><link rel="icon" type="image/png" sizes="256x256" href="media/gude.png"><link rel="apple-touch-icon" sizes="512x512" href="media/gude-512.png"><link rel="manifest" href="site.webmanifest">
+<meta property="og:title" content="TECO! — Bolinha de Gude Arcade"><meta property="og:description" content="Jogue bolinha de gude 3D no celular (100% touch) ou no PC direto no navegador, sem instalar. 756 bolinhas, 11 Dinossauros 3D e Ranking Global."><meta property="og:image" content="https://jogarteco.art/media/gude-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://jogarteco.art/media/gude-512.png">
+<script>try{const t=localStorage.getItem('teco-site-theme');if(t==='day'||t==='studio')document.documentElement.dataset.theme=t;}catch{}</script>
 <link rel="stylesheet" href="style.css"><script type="module" src="site.js"></script>
 </head>
-<body><header class="top"><div class="bar">
-<a class="wordmark" href="#jogo" aria-label="TECO! Início"><span class="gude-orb gude-lg" aria-hidden="true"></span>TECO!</a>
-<div class="header-notes"><span class="shoutout">El Gato, seu gostoso!</span><span class="steam-status">Em breve na Steam</span></div>
-<div class="header-end"><button class="creator-link account-button" id="account" type="button" disabled>Definir username</button><a class="creator-link" href="#criador">Criador <span aria-hidden="true">↘</span></a></div>
+<body>
+<header class="top"><div class="bar">
+<a class="wordmark" href="#jogo" aria-label="TECO! Início"><span class="gude-orb gude-lg" aria-hidden="true"></span><span>TECO!</span><em class="wm-live">3D</em></a>
+<nav class="top-nav" aria-label="Navegação da página">
+  <a href="#jogo" class="is-active" data-nav="jogo">Jogar</a>
+  <a href="#mobile" data-nav="mobile">Celular &amp; Modos</a>
+  <a href="#ranking" data-nav="ranking">Ranking</a>
+  <a href="#changelog" data-nav="changelog">Changelog</a>
+  <a href="#controles" data-nav="controles">Controles</a>
+</nav>
+<div class="header-notes">
+  <span class="shoutout">El Gato, seu gostoso!</span>
+  <span class="mobile-pill" title="Site e jogo funcionam no celular sem instalar"><i class="live-dot" aria-hidden="true"></i> Celular &amp; PC</span>
+  <span class="steam-status">Em breve na Steam</span>
+</div>
+<div class="header-end">
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema Noite / Dia">☀</button>
+  <button class="creator-link account-button" id="account" type="button" disabled>Definir username</button>
+  <a class="creator-link creator-jump" href="#criador">Criador <span aria-hidden="true">↘</span></a>
+</div>
 </div></header>
-<main><div class="layout">
+
+<main>
+<section class="compat-ribbon" aria-label="Compatibilidade do site e do jogo">
+  <div class="compat-left">
+    <span class="compat-badge"><i class="live-dot" aria-hidden="true"></i> FUNCIONA NO CELULAR E NO PC</span>
+    <p><strong>Site e jogo 100% mobile:</strong> jogue no Android, iPhone ou computador direto pelo navegador — sem baixar nada, com controles touch nativos e conta sincronizada.</p>
+  </div>
+  <div class="compat-chips" aria-hidden="true">
+    <span>📱 Android &amp; iOS</span>
+    <span>⚡ Ultraleve 3D</span>
+    <span>☁ Save único</span>
+  </div>
+</section>
+
+<div class="layout">
 <section class="player" id="jogo" aria-label="Jogar TECO!">
 <div class="stage" id="stage">
 <button type="button" id="exit-full" class="exit-full" hidden aria-label="Sair da tela cheia">✕ Sair</button>
-<div class="launch" id="launch"><div class="cover" aria-hidden="true"><img src="media/capa.webp" alt=""><span class="cover-title"><i>T</i><i>E</i><i>C</i><i>O</i><i>!</i></span></div>
-<h1>Bolinha de Gude Arcade</h1>
-<button class="play" id="play"><b aria-hidden="true">▶</b> Jogar agora</button></div>
+<div class="launch" id="launch">
+  <span class="launch-kicker"><i class="live-dot" aria-hidden="true"></i> 3D NO CELULAR E NO PC · SEM INSTALAR</span>
+  <div class="cover" aria-hidden="true"><img src="media/capa.webp" alt=""><span class="cover-title"><i>T</i><i>E</i><i>C</i><i>O</i><i>!</i></span></div>
+  <h1>Bolinha de Gude Arcade</h1>
+  <p class="launch-sub">Toque para jogar agora em tela cheia — 756 bolinhas, 11 Dinossauros 3D e física real.</p>
+  <div class="launch-cta-row">
+    <button class="play" id="play"><b aria-hidden="true">▶</b> Jogar agora</button>
+  </div>
 </div>
-<div class="player-bar"><div class="player-id"><span class="gude-orb gude-sm" aria-hidden="true"></span><strong>TECO!</strong><span class="version">Web</span></div>
-<div class="actions"><a href="#changelog">Changelog</a><a href="#controles">Controles</a><button id="full" aria-label="Alternar tela cheia" title="Tela cheia"><span aria-hidden="true">⛶</span></button></div></div>
-<p id="status" aria-live="polite" hidden></p></section>
+</div>
+<div class="player-bar">
+  <div class="player-id"><span class="gude-orb gude-sm" aria-hidden="true"></span><strong>TECO!</strong><span class="version">Web</span></div>
+  <div class="player-pills" aria-hidden="true">
+    <span class="pill-mobile">📱 100% Touch no Celular</span>
+    <span>756 bolinhas</span>
+    <span>11 Dinos 3D</span>
+  </div>
+  <div class="actions">
+    <a href="#changelog">Changelog</a>
+    <a href="#controles">Controles</a>
+    <button id="full" aria-label="Alternar tela cheia" title="Tela cheia (PC e Celular)"><span aria-hidden="true">⛶</span></button>
+  </div>
+</div>
+<p id="status" aria-live="polite" hidden></p>
+</section>
+
 <aside id="side-panel" class="side-panel" aria-label="Chat da Roda">
   <section id="panel-chat" class="chat-panel" aria-labelledby="chat-title">
     <div class="chat-head">
@@ -49,19 +99,130 @@
   </section>
 </aside>
 </div>
+
+<section id="mobile" class="arcade-bento" aria-label="Celular, modos e destaques do TECO!">
+  <div class="section-bar">
+    <div>
+      <span class="sec-kicker"><i class="live-dot" aria-hidden="true"></i> JOGUE EM QUALQUER TELA</span>
+      <h2>Feito para rodar liso no Celular e no PC</h2>
+    </div>
+    <span class="section-meta">0 MB de instalação · Tela cheia nativa</span>
+  </div>
+
+  <div class="bento-grid">
+    <article class="bento-card bento-mobile">
+      <div class="bento-bg-art" aria-hidden="true">
+        <svg viewBox="0 0 260 150" class="art-phone">
+          <rect x="26" y="18" width="208" height="114" rx="22" fill="rgba(7,26,22,0.52)" stroke="rgba(167,243,208,0.5)" stroke-width="2.5"/>
+          <rect x="42" y="26" width="176" height="98" rx="14" fill="rgba(16,66,54,0.45)" stroke="rgba(167,243,208,0.22)" stroke-width="1.2"/>
+          <circle cx="130" cy="74" r="30" fill="none" stroke="rgba(255,247,214,0.45)" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle class="anim-marble-a" cx="122" cy="70" r="6" fill="#ffcf43"/>
+          <circle class="anim-marble-b" cx="140" cy="77" r="5.5" fill="#7fd3ff"/>
+          <path class="anim-aim" d="M86 80 Q130 58 174 80" fill="none" stroke="#ffcf43" stroke-width="2.5" stroke-linecap="round"/>
+          <circle class="anim-teco-btn" cx="195" cy="98" r="16" fill="rgba(255,207,67,0.32)" stroke="#ffcf43" stroke-width="2"/>
+          <text x="195" y="102" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff7d6" font-family="Nunito,sans-serif">TECO</text>
+        </svg>
+      </div>
+      <div class="bento-body">
+        <span class="bento-eyebrow">📱 MOBILE-FIRST · ANDROID &amp; IPHONE</span>
+        <h3>Funciona 100% no celular — o site e o jogo!</h3>
+        <p>Abra <strong>jogarteco.art</strong> direto no navegador do celular e jogue em <strong>tela cheia deitada</strong> com mira por arraste, pinça para zoom e botão TECO na ponta do polegar. O chat, o ranking e sua conta na nuvem acompanham você entre o celular e o PC.</p>
+        <ul class="bento-proof">
+          <li>Sem baixar app</li>
+          <li>Controles 100% touch</li>
+          <li>Mesma conta PC ↔ Celular</li>
+          <li>Roda liso em aparelhos simples</li>
+        </ul>
+        <div class="bento-actions">
+          <button type="button" class="bento-btn primary" id="mobile-play-cta">▶ Abrir jogo agora</button>
+          <a href="#controles" class="bento-btn">Ver gestos touch ↓</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="bento-card bento-dino">
+      <div class="bento-bg-art" aria-hidden="true">
+        <svg viewBox="0 0 180 140" class="art-dino">
+          <circle cx="96" cy="84" r="44" fill="none" stroke="rgba(255,215,128,0.28)" stroke-width="2" stroke-dasharray="5 5"/>
+          <g class="anim-dino-walk">
+            <rect x="78" y="42" width="24" height="22" rx="4" fill="rgba(255,255,255,0.22)"/>
+            <rect x="96" y="30" width="20" height="15" rx="3" fill="rgba(255,255,255,0.28)"/>
+            <rect x="64" y="52" width="18" height="10" rx="3" fill="rgba(255,255,255,0.18)"/>
+            <rect x="82" y="64" width="7" height="16" rx="2" fill="rgba(255,255,255,0.26)"/>
+            <rect x="93" y="64" width="7" height="16" rx="2" fill="rgba(255,255,255,0.26)"/>
+          </g>
+          <circle class="anim-shot-orb" cx="38" cy="96" r="9" fill="rgba(255,207,67,0.45)" stroke="#ffcf43" stroke-width="1.5"/>
+          <line class="anim-shot-ray" x1="50" y1="90" x2="88" y2="72" stroke="#ffcf43" stroke-width="2" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+      <div class="bento-body">
+        <span class="bento-eyebrow">🦖 MÍTICAS 3D VIVAS</span>
+        <h3>11 Dinossauros 3D na roda</h3>
+        <p>T-Rex, Dilofossauro, Pterodáctilo, Plesiossauro e o Pingo caminham e voam vivos dentro do giz — até no meio do seu teco.</p>
+        <span class="bento-stat">Zero clones · 11 silhuetas únicas</span>
+      </div>
+    </article>
+
+    <article class="bento-card bento-career">
+      <div class="bento-bg-art" aria-hidden="true">
+        <svg viewBox="0 0 180 140" class="art-career">
+          <path d="M18 112 Q68 88 94 64 T162 24" fill="none" stroke="rgba(255,240,180,0.34)" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <circle cx="34" cy="102" r="6" fill="rgba(255,255,255,0.25)"/>
+          <circle cx="92" cy="66" r="8" fill="rgba(255,207,67,0.45)"/>
+          <circle class="anim-planet" cx="150" cy="30" r="14" fill="rgba(255,255,255,0.2)" stroke="#ffe58a" stroke-width="2"/>
+          <ellipse cx="150" cy="30" rx="24" ry="7" fill="none" stroke="rgba(255,229,138,0.5)" stroke-width="1.5" transform="rotate(-18 150 30)"/>
+        </svg>
+      </div>
+      <div class="bento-body">
+        <span class="bento-eyebrow">⚡ ROGUELIKE · NV. 1 → NV. 5</span>
+        <h3>8 mapas &amp; Skills que evoluem</h3>
+        <p>Da calçada à Base Lunar com 3 upgrades focados no Boteco do Tukka e poderes ativos que sobem de nível ao vencer cada fase.</p>
+        <span class="bento-stat">Status 0–100 + Desgaste real do vidro</span>
+      </div>
+    </article>
+
+    <article class="bento-card bento-light">
+      <div class="bento-bg-art" aria-hidden="true">
+        <svg viewBox="0 0 180 140" class="art-light">
+          <g class="anim-podium-1">
+            <rect x="26" y="72" width="30" height="44" rx="5" fill="rgba(147,197,253,0.18)" stroke="rgba(147,197,253,0.45)"/>
+            <text x="41" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="rgba(255,255,255,0.5)" font-family="Nunito,sans-serif">60</text>
+          </g>
+          <g class="anim-podium-2">
+            <rect x="74" y="42" width="34" height="74" rx="5" fill="rgba(255,207,67,0.22)" stroke="rgba(255,207,67,0.6)"/>
+            <text x="91" y="72" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe58a" font-family="Nunito,sans-serif">FPS</text>
+          </g>
+          <g class="anim-podium-3">
+            <rect x="124" y="62" width="30" height="54" rx="5" fill="rgba(147,197,253,0.18)" stroke="rgba(147,197,253,0.45)"/>
+            <text x="139" y="92" text-anchor="middle" font-size="10" font-weight="900" fill="rgba(255,255,255,0.5)" font-family="Nunito,sans-serif">3D</text>
+          </g>
+        </svg>
+      </div>
+      <div class="bento-body">
+        <span class="bento-eyebrow">🚀 MOTOR PROCEDURAL ULTRALEVE</span>
+        <h3>Abre rápido até no 4G</h3>
+        <p>Sem texturas gigantes externas nem downloads pesados: tudo é gerado em tempo real com perfis Leve, Média e Alta para rodar fluido em qualquer tela.</p>
+        <span class="bento-stat">Download compacto · Zero travamentos</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="hub-grid" id="hub-grid">
 <section id="ranking" class="ranking-section" aria-labelledby="ranking-title">
   <div class="ranking-head">
     <div>
+      <span class="sec-kicker"><i class="live-dot" aria-hidden="true"></i> CLASSIFICAÇÃO AO VIVO</span>
       <h2 id="ranking-title">Ranking Global da Roda</h2>
-      <p class="ranking-sub">Compare os maiores colecionadores por <strong>dinheiro no cofre ($)</strong>, <strong>total de bolinhas</strong> ou <strong>coleção única</strong>.</p>
+      <p class="ranking-sub">Compare os maiores colecionadores por <strong>dinheiro ($)</strong>, <strong>bolinhas</strong> ou <strong>únicas</strong>.</p>
     </div>
     <div class="ranking-controls">
       <div class="ranking-tabs" role="tablist" aria-label="Ordenar ranking">
         <button type="button" class="rtab active" role="tab" aria-selected="true" data-rank-by="cash">Dinheiro ($)</button>
-        <button type="button" class="rtab" role="tab" aria-selected="false" data-rank-by="marbles">Total de bolinhas</button>
+        <button type="button" class="rtab" role="tab" aria-selected="false" data-rank-by="marbles">Bolinhas</button>
         <button type="button" class="rtab" role="tab" aria-selected="false" data-rank-by="unique">Únicas</button>
       </div>
-      <button type="button" id="ranking-refresh" class="ranking-btn" title="Atualizar ranking">↻ Atualizar</button>
+      <button type="button" id="ranking-refresh" class="ranking-btn" title="Atualizar ranking">↻</button>
     </div>
   </div>
   <div id="ranking-me" class="ranking-me"></div>
@@ -84,22 +245,75 @@
   </div>
   <p id="ranking-foot" class="fine ranking-foot"></p>
 </section>
+
 <section id="changelog" class="changelog-section" aria-labelledby="changelog-title">
   <div class="changelog-head">
     <div>
-      <h2 id="changelog-title">Changelog · Novidades do TECO!</h2>
-      <p id="changelog-meta" class="changelog-sub">Acompanhe tudo o que entrou nas últimas atualizações do jogo.</p>
+      <span class="sec-kicker"><i class="live-dot" aria-hidden="true"></i> DIÁRIO DA RODA</span>
+      <h2 id="changelog-title">Changelog</h2>
+      <p id="changelog-meta" class="changelog-sub">Acompanhe tudo o que entrou nas últimas atualizações.</p>
     </div>
-    <a class="changelog-all" href="https://github.com/JVHBO/teco-releases/releases" target="_blank" rel="noopener noreferrer">Todas as releases ↗</a>
+    <a class="changelog-all" href="https://github.com/JVHBO/teco-releases/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a>
   </div>
   <div id="changelog-list" class="changelog-list" aria-live="polite"></div>
   <div class="changelog-foot">
     <button type="button" id="changelog-toggle" class="changelog-toggle" hidden aria-expanded="false">Ver versões anteriores</button>
   </div>
 </section>
+</div>
+
 <section id="controles" class="controls-visual" aria-labelledby="controls-title">
-  <h2 id="controls-title">Controles</h2>
+  <div class="controls-top">
+    <div>
+      <span class="sec-kicker"><i class="live-dot" aria-hidden="true"></i> COMO DAR O TECO</span>
+      <h2 id="controls-title">Controles (Celular, PC e Controle)</h2>
+    </div>
+    <p class="controls-lead">Toque direto na tela do celular, mouse &amp; teclado no PC ou controle Xbox/PlayStation plugado.</p>
+  </div>
   <div class="controls-grid">
+    <article class="ctrl-card ctrl-card-mobile">
+      <div class="ctrl-head">
+        <h3>📱 Celular (Touch)</h3>
+        <span class="ctrl-tag tag-mobile">Android &amp; iOS</span>
+      </div>
+      <div class="ctrl-art" aria-hidden="true">
+        <svg viewBox="0 0 360 142" class="ctrl-svg">
+          <rect x="34" y="10" width="292" height="122" rx="22" fill="#142321" stroke="#2f6659" stroke-width="3"/>
+          <rect x="50" y="18" width="260" height="106" rx="14" fill="#0d1b18"/>
+          <rect x="40" y="54" width="4" height="34" rx="2" fill="#466057"/>
+          <circle cx="180" cy="60" r="24" fill="none" stroke="#fff7dc" stroke-width="2" stroke-dasharray="4 3" opacity=".75"/>
+          <circle cx="174" cy="57" r="5" fill="#ff6074"/>
+          <circle cx="187" cy="61" r="5" fill="#7fd3ff"/>
+          <circle cx="180" cy="50" r="4.5" fill="#ffd344"/>
+          <path d="M138 64 Q180 48 222 64" fill="none" stroke="#ffcf43" stroke-width="2.6" stroke-linecap="round"/>
+          <polygon points="134,65 144,58 144,69" fill="#ffcf43"/>
+          <polygon points="226,65 216,58 216,69" fill="#ffcf43"/>
+          <text x="180" y="96" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="9.5" text-anchor="middle" fill="#fff7dc">ARRASTE PARA MIRAR</text>
+          <text x="180" y="109" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="8.5" text-anchor="middle" fill="#6ee7b7">PINÇA PARA ZOOM</text>
+          <circle cx="72" cy="54" r="11" fill="#1c352f" stroke="#6ee7b7" stroke-width="2"/>
+          <text x="72" y="58" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#6ee7b7">▲</text>
+          <circle cx="98" cy="54" r="11" fill="#1c352f" stroke="#6ee7b7" stroke-width="2"/>
+          <text x="98" y="58" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#6ee7b7">▼</text>
+          <circle cx="72" cy="96" r="12" fill="#1c352f" stroke="#7fd3ff" stroke-width="2"/>
+          <text x="72" y="100" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#7fd3ff">◀</text>
+          <circle cx="100" cy="96" r="12" fill="#1c352f" stroke="#7fd3ff" stroke-width="2"/>
+          <text x="100" y="100" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#7fd3ff">▶</text>
+          <circle cx="284" cy="40" r="11" fill="#1c352f" stroke="#e5e1d3" stroke-width="2"/>
+          <text x="284" y="44" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#fff">👁</text>
+          <circle cx="280" cy="92" r="22" fill="#ffcf43" stroke="#fff6c9" stroke-width="2.5"/>
+          <text x="280" y="96" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10.5" text-anchor="middle" fill="#221704">TECO</text>
+        </svg>
+      </div>
+      <div class="ctrl-legend">
+        <span><i class="swatch" style="--sw:#ffcf43"></i><strong>Arrastar</strong> Mirar</span>
+        <span><i class="swatch" style="--sw:#ff9e44"></i><strong>Segurar TECO</strong> Atirar</span>
+        <span><i class="swatch" style="--sw:#7fd3ff"></i><strong>◀ ▶</strong> Andar na risca</span>
+        <span><i class="swatch" style="--sw:#6ee7b7"></i><strong>▲ ▼</strong> Efeito</span>
+        <span><i class="swatch" style="--sw:#d9c4ff"></i><strong>Pinça</strong> Zoom</span>
+        <span><i class="swatch" style="--sw:#e5e1d3"></i><strong>Toque</strong> Skills e cartas</span>
+      </div>
+    </article>
+
     <article class="ctrl-card">
       <div class="ctrl-head">
         <h3>Teclado &amp; Mouse</h3>
@@ -107,52 +321,45 @@
       </div>
       <div class="ctrl-art" aria-hidden="true">
         <svg viewBox="0 0 360 142" class="ctrl-svg">
-          <!-- Base do teclado -->
-          <rect x="6" y="8" width="246" height="126" rx="16" fill="#23362f" stroke="#16241f" stroke-width="3"/>
-          <rect x="14" y="16" width="230" height="110" rx="11" fill="#2d453c"/>
-          <!-- Fileira Q W E -->
+          <rect x="6" y="8" width="246" height="126" rx="16" fill="#17202b" stroke="#313d4d" stroke-width="3"/>
+          <rect x="14" y="16" width="230" height="110" rx="11" fill="#1e2936"/>
           <g font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="13" text-anchor="middle">
-            <rect x="26" y="26" width="34" height="30" rx="7" fill="#7fd3ff" stroke="#182a23" stroke-width="2"/>
-            <text x="43" y="46" fill="#13221d">Q</text>
-            <rect x="66" y="26" width="34" height="30" rx="7" fill="#98f0b1" stroke="#182a23" stroke-width="2"/>
-            <text x="83" y="46" fill="#13221d">W</text>
-            <rect x="106" y="26" width="34" height="30" rx="7" fill="#7fd3ff" stroke="#182a23" stroke-width="2"/>
-            <text x="123" y="46" fill="#13221d">E</text>
-            <!-- C câmera / H ajuda -->
-            <rect x="156" y="26" width="34" height="30" rx="7" fill="#f7f4e9" stroke="#182a23" stroke-width="2"/>
-            <text x="173" y="46" fill="#1b2622">C</text>
-            <rect x="196" y="26" width="34" height="30" rx="7" fill="#f7f4e9" stroke="#182a23" stroke-width="2"/>
-            <text x="213" y="46" fill="#1b2622">H</text>
-            <!-- Fileira A S D -->
-            <rect x="34" y="62" width="34" height="30" rx="7" fill="#ffcf43" stroke="#182a23" stroke-width="2"/>
+            <rect x="26" y="26" width="34" height="30" rx="7" fill="#7fd3ff" stroke="#101822" stroke-width="2"/>
+            <text x="43" y="46" fill="#0d1a26">Q</text>
+            <rect x="66" y="26" width="34" height="30" rx="7" fill="#6ee7b7" stroke="#101822" stroke-width="2"/>
+            <text x="83" y="46" fill="#0c221b">W</text>
+            <rect x="106" y="26" width="34" height="30" rx="7" fill="#7fd3ff" stroke="#101822" stroke-width="2"/>
+            <text x="123" y="46" fill="#0d1a26">E</text>
+            <rect x="156" y="26" width="34" height="30" rx="7" fill="#f3efe2" stroke="#101822" stroke-width="2"/>
+            <text x="173" y="46" fill="#161d24">C</text>
+            <rect x="196" y="26" width="34" height="30" rx="7" fill="#f3efe2" stroke="#101822" stroke-width="2"/>
+            <text x="213" y="46" fill="#161d24">H</text>
+            <rect x="34" y="62" width="34" height="30" rx="7" fill="#ffcf43" stroke="#101822" stroke-width="2"/>
             <text x="51" y="82" fill="#211806">A</text>
-            <rect x="74" y="62" width="34" height="30" rx="7" fill="#98f0b1" stroke="#182a23" stroke-width="2"/>
-            <text x="91" y="82" fill="#13221d">S</text>
-            <rect x="114" y="62" width="34" height="30" rx="7" fill="#ffcf43" stroke="#182a23" stroke-width="2"/>
+            <rect x="74" y="62" width="34" height="30" rx="7" fill="#6ee7b7" stroke="#101822" stroke-width="2"/>
+            <text x="91" y="82" fill="#0c221b">S</text>
+            <rect x="114" y="62" width="34" height="30" rx="7" fill="#ffcf43" stroke="#101822" stroke-width="2"/>
             <text x="131" y="82" fill="#211806">D</text>
-            <!-- 1 2 3 poderes -->
-            <rect x="156" y="62" width="74" height="30" rx="7" fill="#d9c4ff" stroke="#182a23" stroke-width="2"/>
+            <rect x="156" y="62" width="74" height="30" rx="7" fill="#d9c4ff" stroke="#101822" stroke-width="2"/>
             <text x="193" y="82" fill="#22143d">1 · 2 · 3</text>
-            <!-- Barra de Espaço -->
-            <rect x="44" y="97" width="168" height="22" rx="7" fill="#ff9e44" stroke="#182a23" stroke-width="2"/>
+            <rect x="44" y="97" width="168" height="22" rx="7" fill="#ff9e44" stroke="#101822" stroke-width="2"/>
             <text x="128" y="112" font-size="11" fill="#241304">ESPAÇO — FORÇA E TECO</text>
           </g>
-          <!-- Mouse ao lado -->
-          <rect x="272" y="22" width="76" height="106" rx="34" fill="#fffdf7" stroke="#22362e" stroke-width="3"/>
-          <path d="M273 62 H347" stroke="#c9c6b8" stroke-width="2.5"/>
-          <path d="M310 23 V62" stroke="#c9c6b8" stroke-width="2.5"/>
-          <path d="M274 58 C274 36 289 24 309 24 V60 H274 Z" fill="#ffcf43" opacity=".88"/>
-          <rect x="305" y="34" width="10" height="19" rx="5" fill="#29493c"/>
-          <text x="310" y="95" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10.5" text-anchor="middle" fill="#29493c">MIRAR</text>
-          <text x="310" y="109" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle" fill="#637067">&amp; ATIRAR</text>
+          <rect x="272" y="22" width="76" height="106" rx="34" fill="#eef1f5" stroke="#313d4d" stroke-width="3"/>
+          <path d="M273 62 H347" stroke="#b6c0cc" stroke-width="2.5"/>
+          <path d="M310 23 V62" stroke="#b6c0cc" stroke-width="2.5"/>
+          <path d="M274 58 C274 36 289 24 309 24 V60 H274 Z" fill="#ffcf43" opacity=".92"/>
+          <rect x="305" y="34" width="10" height="19" rx="5" fill="#1e2936"/>
+          <text x="310" y="95" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10.5" text-anchor="middle" fill="#1e2936">MIRAR</text>
+          <text x="310" y="109" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle" fill="#5b6673">&amp; ATIRAR</text>
         </svg>
       </div>
       <div class="ctrl-legend">
         <span><i class="swatch" style="--sw:#ffcf43"></i><strong>A / D / Mouse</strong> Mirar</span>
         <span><i class="swatch" style="--sw:#ff9e44"></i><strong>Espaço / Clique</strong> Atirar</span>
         <span><i class="swatch" style="--sw:#7fd3ff"></i><strong>Q / E</strong> Andar</span>
-        <span><i class="swatch" style="--sw:#98f0b1"></i><strong>W / S</strong> Efeito</span>
-        <span><i class="swatch" style="--sw:#d9c4ff"></i><strong>1 · 2 · 3</strong> Poderes</span>
+        <span><i class="swatch" style="--sw:#6ee7b7"></i><strong>W / S</strong> Efeito</span>
+        <span><i class="swatch" style="--sw:#d9c4ff"></i><strong>1 · 2 · 3</strong> Skills</span>
         <span><i class="swatch" style="--sw:#e5e1d3"></i><strong>C / H</strong> Câmera / Ajuda</span>
       </div>
     </article>
@@ -164,31 +371,25 @@
       </div>
       <div class="ctrl-art" aria-hidden="true">
         <svg viewBox="0 0 360 142" class="ctrl-svg">
-          <!-- Ombros LB / RB -->
-          <rect x="64" y="16" width="66" height="18" rx="9" fill="#7fd3ff" stroke="#182a23" stroke-width="2.5"/>
-          <rect x="230" y="16" width="66" height="18" rx="9" fill="#7fd3ff" stroke="#182a23" stroke-width="2.5"/>
-          <g font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#13221d">
+          <rect x="64" y="16" width="66" height="18" rx="9" fill="#7fd3ff" stroke="#101822" stroke-width="2.5"/>
+          <rect x="230" y="16" width="66" height="18" rx="9" fill="#7fd3ff" stroke="#101822" stroke-width="2.5"/>
+          <g font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#0d1a26">
             <text x="97" y="29">LB</text>
             <text x="263" y="29">RB</text>
           </g>
-          <!-- Corpo do controle -->
-          <path d="M74 30 H286 C312 30 328 52 332 82 L338 114 C340 128 327 137 314 132 L276 112 C264 106 250 104 236 104 H124 C110 104 96 106 84 112 L46 132 C33 137 20 128 22 114 L28 82 C32 52 48 30 74 30 Z" fill="#243831" stroke="#16241f" stroke-width="3.5"/>
-          <!-- Analógico esquerdo LS -->
-          <circle cx="96" cy="64" r="20" fill="#182822" stroke="#ffcf43" stroke-width="3"/>
+          <path d="M74 30 H286 C312 30 328 52 332 82 L338 114 C340 128 327 137 314 132 L276 112 C264 106 250 104 236 104 H124 C110 104 96 106 84 112 L46 132 C33 137 20 128 22 114 L28 82 C32 52 48 30 74 30 Z" fill="#1e2936" stroke="#374556" stroke-width="3"/>
+          <circle cx="96" cy="64" r="20" fill="#111822" stroke="#ffcf43" stroke-width="3"/>
           <circle cx="96" cy="64" r="12" fill="#ffcf43"/>
           <text x="96" y="68" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="11" text-anchor="middle" fill="#211806">LS</text>
-          <!-- D-Pad -->
-          <path d="M138 69 H148 V59 H158 V69 H168 V79 H158 V89 H148 V79 H138 Z" fill="#98f0b1" stroke="#16241f" stroke-width="2"/>
-          <!-- Analógico direito RS -->
-          <circle cx="212" cy="80" r="15" fill="#182822" stroke="#a6b5ae" stroke-width="2.5"/>
-          <circle cx="212" cy="80" r="8" fill="#4e635b"/>
-          <!-- Botões ABXY -->
+          <path d="M138 69 H148 V59 H158 V69 H168 V79 H158 V89 H148 V79 H138 Z" fill="#6ee7b7" stroke="#111822" stroke-width="2"/>
+          <circle cx="212" cy="80" r="15" fill="#111822" stroke="#8b9ab0" stroke-width="2.5"/>
+          <circle cx="212" cy="80" r="8" fill="#465568"/>
           <g font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="11" text-anchor="middle">
-            <circle cx="268" cy="48" r="11" fill="#ffd23f" stroke="#16241f" stroke-width="2"/>
+            <circle cx="268" cy="48" r="11" fill="#ffd23f" stroke="#111822" stroke-width="2"/>
             <text x="268" y="52" fill="#241904">Y</text>
-            <circle cx="247" cy="66" r="11" fill="#5da9ff" stroke="#16241f" stroke-width="2"/>
+            <circle cx="247" cy="66" r="11" fill="#5da9ff" stroke="#111822" stroke-width="2"/>
             <text x="247" y="70" fill="#fff">X</text>
-            <circle cx="289" cy="66" r="11" fill="#ff6b78" stroke="#16241f" stroke-width="2"/>
+            <circle cx="289" cy="66" r="11" fill="#ff6b78" stroke="#111822" stroke-width="2"/>
             <text x="289" y="70" fill="#fff">B</text>
             <circle cx="268" cy="84" r="12.5" fill="#52d67a" stroke="#fff" stroke-width="2.2"/>
             <text x="268" y="88" fill="#0d2a16">A</text>
@@ -199,70 +400,61 @@
         <span><i class="swatch" style="--sw:#ffcf43"></i><strong>LS</strong> Mirar</span>
         <span><i class="swatch" style="--sw:#52d67a"></i><strong>A</strong> Segurar e atirar</span>
         <span><i class="swatch" style="--sw:#7fd3ff"></i><strong>LB / RB</strong> Andar</span>
-        <span><i class="swatch" style="--sw:#98f0b1"></i><strong>D-Pad ↑↓</strong> Efeito</span>
+        <span><i class="swatch" style="--sw:#6ee7b7"></i><strong>D-Pad ↑↓</strong> Efeito</span>
         <span><i class="swatch" style="--sw:#ffd23f"></i><strong>Y</strong> Câmera</span>
-        <span><i class="swatch" style="--sw:#5da9ff"></i><strong>X / Y / B</strong> Poderes</span>
-      </div>
-    </article>
-
-    <article class="ctrl-card">
-      <div class="ctrl-head">
-        <h3>Celular</h3>
-        <span class="ctrl-tag">100% Touch</span>
-      </div>
-      <div class="ctrl-art" aria-hidden="true">
-        <svg viewBox="0 0 360 142" class="ctrl-svg">
-          <!-- Smartphone na horizontal -->
-          <rect x="34" y="10" width="292" height="122" rx="22" fill="#23362f" stroke="#16241f" stroke-width="3.5"/>
-          <rect x="50" y="18" width="260" height="106" rx="14" fill="#182c25"/>
-          <rect x="40" y="54" width="4" height="34" rx="2" fill="#466057"/>
-          <!-- Roda de giz central + seta de arraste para mirar -->
-          <circle cx="180" cy="60" r="24" fill="none" stroke="#fff7dc" stroke-width="2" stroke-dasharray="4 3" opacity=".7"/>
-          <circle cx="174" cy="57" r="5" fill="#ff6074"/>
-          <circle cx="187" cy="61" r="5" fill="#7fd3ff"/>
-          <circle cx="180" cy="50" r="4.5" fill="#ffd344"/>
-          <path d="M138 64 Q180 48 222 64" fill="none" stroke="#ffcf43" stroke-width="2.6" stroke-linecap="round"/>
-          <polygon points="134,65 144,58 144,69" fill="#ffcf43"/>
-          <polygon points="226,65 216,58 216,69" fill="#ffcf43"/>
-          <text x="180" y="96" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="9.5" text-anchor="middle" fill="#fff7dc">ARRASTE PARA MIRAR</text>
-          <text x="180" y="109" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="8.5" text-anchor="middle" fill="#9bd8c5">PINÇA PARA ZOOM</text>
-          <!-- Botões da esquerda: efeito e risca -->
-          <circle cx="72" cy="54" r="11" fill="#2a453c" stroke="#98f0b1" stroke-width="2"/>
-          <text x="72" y="58" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#98f0b1">▲</text>
-          <circle cx="98" cy="54" r="11" fill="#2a453c" stroke="#98f0b1" stroke-width="2"/>
-          <text x="98" y="58" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#98f0b1">▼</text>
-          <circle cx="72" cy="96" r="12" fill="#2a453c" stroke="#7fd3ff" stroke-width="2"/>
-          <text x="72" y="100" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#7fd3ff">◀</text>
-          <circle cx="100" cy="96" r="12" fill="#2a453c" stroke="#7fd3ff" stroke-width="2"/>
-          <text x="100" y="100" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#7fd3ff">▶</text>
-          <!-- Botões da direita: câmera e TECO -->
-          <circle cx="284" cy="40" r="11" fill="#2a453c" stroke="#e5e1d3" stroke-width="2"/>
-          <text x="284" y="44" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10" text-anchor="middle" fill="#fff">👁</text>
-          <circle cx="280" cy="92" r="22" fill="#ffcf43" stroke="#fff6c9" stroke-width="2.5"/>
-          <text x="280" y="96" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="10.5" text-anchor="middle" fill="#221704">TECO</text>
-        </svg>
-      </div>
-      <div class="ctrl-legend">
-        <span><i class="swatch" style="--sw:#ffcf43"></i><strong>Arrastar</strong> Mirar</span>
-        <span><i class="swatch" style="--sw:#ff9e44"></i><strong>Segurar TECO</strong> Atirar</span>
-        <span><i class="swatch" style="--sw:#7fd3ff"></i><strong>◀ ▶</strong> Andar na risca</span>
-        <span><i class="swatch" style="--sw:#98f0b1"></i><strong>▲ ▼</strong> Efeito</span>
-        <span><i class="swatch" style="--sw:#d9c4ff"></i><strong>Pinça</strong> Zoom</span>
-        <span><i class="swatch" style="--sw:#e5e1d3"></i><strong>Toque</strong> Poderes e cartas</span>
+        <span><i class="swatch" style="--sw:#5da9ff"></i><strong>X / Y / B</strong> Skills</span>
       </div>
     </article>
   </div>
 </section>
-<footer id="criador"><div><h2>Criado por joaovitorhbo</h2><p>Novidades do TECO e contato com o criador.</p></div><div class="social"><a href="https://x.com/joaovitor_hbo" rel="me noopener noreferrer" target="_blank">X · @joaovitor_hbo ↗</a></div></footer>
+
+<footer id="criador" class="street-footer">
+  <div class="footer-brand">
+    <span class="gude-orb gude-sm" aria-hidden="true"></span>
+    <div>
+      <h2>Criado por joaovitorhbo</h2>
+      <p>Feito na calçada com física de verdade, 756 bolinhas, 11 Dinossauros 3D e suporte completo para celular e PC.</p>
+    </div>
+  </div>
+  <div class="social">
+    <a class="social-x" href="https://x.com/joaovitor_hbo" rel="me noopener noreferrer" target="_blank">X · @joaovitor_hbo ↗</a>
+    <a href="https://github.com/JVHBO/teco-releases/releases" rel="noopener noreferrer" target="_blank">Releases ↗</a>
+  </div>
+</footer>
 </main>
+
+<!-- Dock inferior nativo no celular (estilo Only Traits / Vibe Most Wanted) -->
+<nav class="mobile-dock" aria-label="Navegação rápida mobile">
+  <a href="#jogo" class="is-active" data-nav="jogo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    <span>Jogar</span>
+  </a>
+  <a href="#side-panel" data-nav="side-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Chat</span>
+  </a>
+  <a href="#ranking" data-nav="ranking">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+    <span>Ranking</span>
+  </a>
+  <a href="#changelog" data-nav="changelog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+    <span>Novidades</span>
+  </a>
+  <a href="#controles" data-nav="controles">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+    <span>Touch</span>
+  </a>
+</nav>
+
 <dialog id="account-panel" aria-labelledby="account-title">
   <form method="dialog" class="dialog-close"><button aria-label="Fechar">×</button></form>
   <h2 id="account-title">Escolha seu username</h2>
   <form id="credentials">
-    <p class="account-lead">Defina seu nome de jogador para entrar no <strong>Ranking Global</strong>, salvar sua coleção e aparecer nas salas online.</p>
+    <p class="account-lead">Defina seu nome de jogador para entrar no <strong>Ranking Global</strong>, salvar sua coleção e sincronizar entre PC e celular.</p>
     <label>Username<input name="player" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" placeholder="ex: rei_da_roda" title="3 a 24 letras sem acento, números ou _"></label>
     <label id="import-guest" hidden><input type="checkbox" name="importGuest" checked> Copiar meu progresso de visitante para esta conta</label>
-    <p class="account-hint">Sem senha complicada: este navegador guarda sua chave e você pode vincular outros aparelhos depois.</p>
+    <p class="account-hint">Sem senha complicada: este navegador guarda sua chave e você pode vincular seu celular ou PC depois.</p>
     <div class="account-actions"><button id="submit-account" type="submit">Salvar username e entrar</button><button id="open-pair" type="button">Já jogo em outro aparelho</button></div>
     <button id="skip-account" class="account-skip" type="button">Continuar como visitante por enquanto</button>
   </form>

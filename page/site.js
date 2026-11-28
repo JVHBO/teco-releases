@@ -6,6 +6,7 @@ import './changelog.js';
 const stage = document.querySelector('#stage');
 const launcher = document.querySelector('#launch');
 const play = document.querySelector('#play');
+const mobilePlayCta = document.querySelector('#mobile-play-cta');
 const status = document.querySelector('#status');
 function report(message) {
   status.hidden = !message;
@@ -69,6 +70,11 @@ async function openGame(previous) {
   void mostrarQuandoPronto();
 }
 play.addEventListener('click',()=>openGame(null));
+mobilePlayCta?.addEventListener('click', () => {
+  stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (!activeFrame && !play.disabled) void openGame(null);
+  if (isCoarse()) void enterFullscreen();
+});
 window.addEventListener('message',event=>{
   if(event.origin !== location.origin || event.source !== activeFrame?.contentWindow || event.data?.type!=='teco-reload-language' || switching) return;
   switching=true;
@@ -139,3 +145,44 @@ exitFull?.addEventListener('click', () => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && stage.classList.contains('mobile-full')) void leaveFullscreen();
 });
+
+// Alternador de tema Noite na Calçada (Studio) ↔ Dia na Calçada (inspirado no Only Traits)
+const themeBtn = document.querySelector('#theme-toggle');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+function syncThemeUi() {
+  const isDay = document.documentElement.dataset.theme === 'day';
+  if (themeBtn) {
+    themeBtn.textContent = isDay ? '🌙' : '☀';
+    themeBtn.title = isDay ? 'Mudar para tema escuro (Noite na Calçada)' : 'Mudar para tema claro (Dia na Calçada)';
+  }
+  if (themeMeta) themeMeta.setAttribute('content', isDay ? '#f2ece0' : '#0d1117');
+}
+syncThemeUi();
+themeBtn?.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'day' ? 'studio' : 'day';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('teco-site-theme', next); } catch {}
+  syncThemeUi();
+});
+
+// Scroll-spy sincronizado no header desktop e no bottom dock mobile
+const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
+if (navLinks.length && 'IntersectionObserver' in window) {
+  const ids = [...new Set(navLinks.map((a) => a.dataset.nav).filter(Boolean))];
+  const setActive = (id) => {
+    for (const a of navLinks) a.classList.toggle('is-active', a.dataset.nav === id);
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible?.target?.id) setActive(visible.target.id);
+    },
+    { rootMargin: '-18% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
+  );
+  for (const id of ids) {
+    const sec = document.getElementById(id);
+    if (sec) io.observe(sec);
+  }
+}
