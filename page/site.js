@@ -1,4 +1,5 @@
 import {gameAccount, gameAccountName} from './account.js';
+import './gude-icon.js';
 import './ranking.js';
 import './chat.js';
 import './changelog.js';

@@ -213,3 +213,21 @@ body.is-mobile-full {
   .cl-card-title h3 { font-size: 16.5px; }
   .cl-notes { font-size: 13.5px; }
 }
+
+.gude-orb {
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+  background-image: url("media/gude-anim.png");
+  background-repeat: no-repeat;
+  background-size: 2400% 100%;
+  background-position: 0% 0%;
+  filter: drop-shadow(0 3px 5px rgba(24, 58, 64, 0.28));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.gude-orb.gude-lg { width: 42px; height: 42px; }
+.gude-orb.gude-sm { width: 30px; height: 30px; }
+.wordmark:hover .gude-orb { transform: scale(1.08); filter: drop-shadow(0 5px 9px rgba(24, 58, 64, 0.36)); }
+@media (max-width: 580px) {
+  .gude-orb.gude-lg { width: 32px; height: 32px; }
+}
