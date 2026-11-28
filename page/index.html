@@ -21,7 +21,7 @@
 <button class="play" id="play"><b aria-hidden="true">▶</b> Jogar agora</button></div>
 </div>
 <div class="player-bar"><div class="player-id"><img alt="" width="30" height="30" src="media/gude.png"><strong>TECO!</strong><span class="version">Web</span></div>
-<div class="actions"><a href="#controles">Controles</a><button id="full" aria-label="Alternar tela cheia" title="Tela cheia"><span aria-hidden="true">⛶</span></button></div></div>
+<div class="actions"><a href="#changelog">Changelog</a><a href="#controles">Controles</a><button id="full" aria-label="Alternar tela cheia" title="Tela cheia"><span aria-hidden="true">⛶</span></button></div></div>
 <p id="status" aria-live="polite" hidden></p></section>
 <aside id="side-panel" class="side-panel" aria-label="Chat da Roda">
   <section id="panel-chat" class="chat-panel" aria-labelledby="chat-title">
@@ -82,6 +82,19 @@
     </table>
   </div>
   <p id="ranking-foot" class="fine ranking-foot"></p>
+</section>
+<section id="changelog" class="changelog-section" aria-labelledby="changelog-title">
+  <div class="changelog-head">
+    <div>
+      <h2 id="changelog-title">Changelog · Novidades do TECO!</h2>
+      <p id="changelog-meta" class="changelog-sub">Acompanhe tudo o que entrou nas últimas atualizações do jogo.</p>
+    </div>
+    <a class="changelog-all" href="https://github.com/JVHBO/teco-releases/releases" target="_blank" rel="noopener noreferrer">Todas as releases ↗</a>
+  </div>
+  <div id="changelog-list" class="changelog-list" aria-live="polite"></div>
+  <div class="changelog-foot">
+    <button type="button" id="changelog-toggle" class="changelog-toggle" hidden aria-expanded="false">Ver versões anteriores</button>
+  </div>
 </section>
 <section id="controles" class="controls-visual" aria-labelledby="controls-title">
   <h2 id="controls-title">Controles</h2>

@@ -184,3 +184,32 @@ body.is-mobile-full {
   .header-notes .shoutout { font-size: 14px; }
   .ranking-table th, .ranking-table td { padding: 8px 9px; font-size: 13px; }
 }
+
+.changelog-section { margin-top: 28px; padding: 22px 24px; border-radius: 18px; background: #fffdf7; border: 1px solid #d3d1c4; box-shadow: 0 4px 0 #292b2111; scroll-margin: 18px; }
+.changelog-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+.changelog-head h2 { margin: 0 0 4px; color: #223e36; }
+.changelog-sub { margin: 0; font-size: 14px; color: #505b51; }
+.changelog-all { border: 1px solid #c5c6b8; background: #fffdf7; border-radius: 9px; padding: 7px 12px; font-size: 13px; color: #29493c; white-space: nowrap; }
+.changelog-all:hover { background: #eeeada; }
+.changelog-list { display: flex; flex-direction: column; gap: 12px; }
+.cl-card { border: 1px solid #e1ded0; border-radius: 14px; padding: 14px 16px; background: #faf8f0; }
+.cl-card.is-latest { background: linear-gradient(155deg, #fffaf0, #fff4d1); border-color: #e4bd54; box-shadow: 0 3px 0 #d5aa3d33; }
+.cl-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; margin-bottom: 8px; }
+.cl-card-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cl-card-title h3 { margin: 0; font: 18px/1.2 Lilita, system-ui; color: #223e36; }
+.cl-tag { font: 800 12.5px/1 monospace; background: #29493c; color: #fff8dc; padding: 4px 9px; border-radius: 999px; }
+.cl-latest { font-size: 11.5px; font-weight: 900; background: var(--gold); color: #221b07; border: 1px solid #d89b26; padding: 2px 9px; border-radius: 999px; }
+.cl-card-meta { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #637067; }
+.cl-ext { color: #29493c; font-weight: 800; text-decoration: underline; }
+.cl-ext:hover { color: #162a22; }
+.cl-notes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #36423c; line-height: 1.45; }
+.cl-notes li::marker { color: #d89b26; }
+.changelog-foot { margin-top: 14px; display: flex; justify-content: center; }
+.changelog-toggle { border: 1px solid #c5c6b8; background: #fffdf7; border-radius: 10px; padding: 8px 16px; font-size: 13.5px; color: #29493c; }
+.changelog-toggle:hover { background: #eeeada; }
+@media (max-width: 720px) {
+  .changelog-section { padding: 16px 14px; }
+  .cl-card { padding: 12px 13px; }
+  .cl-card-title h3 { font-size: 16.5px; }
+  .cl-notes { font-size: 13.5px; }
+}
