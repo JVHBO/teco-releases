@@ -1,12 +1,12 @@
 import {gameAccount, gameAccountName} from './account.js';
 import './gude-icon.js';
+import './controller-pad.js';
 import './ranking.js';
 import './chat.js';
 import './changelog.js';
 const stage = document.querySelector('#stage');
 const launcher = document.querySelector('#launch');
 const play = document.querySelector('#play');
-const mobilePlayCta = document.querySelector('#mobile-play-cta');
 const status = document.querySelector('#status');
 function report(message) {
   status.hidden = !message;
@@ -70,11 +70,6 @@ async function openGame(previous) {
   void mostrarQuandoPronto();
 }
 play.addEventListener('click',()=>openGame(null));
-mobilePlayCta?.addEventListener('click', () => {
-  stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  if (!activeFrame && !play.disabled) void openGame(null);
-  if (isCoarse()) void enterFullscreen();
-});
 window.addEventListener('message',event=>{
   if(event.origin !== location.origin || event.source !== activeFrame?.contentWindow || event.data?.type!=='teco-reload-language' || switching) return;
   switching=true;
