@@ -1,6 +1,17 @@
 // Espaço de Changelog ao vivo em jogarteco.art (atualiza automaticamente pelas releases do TECO!)
 const FALLBACK_RELEASES = [
   {
+    tag: 'v0.9.2',
+    title: 'Motor Ultraleve & 60 FPS no Celular e PC',
+    date: '2026-11-28T17:03:00Z',
+    url: 'https://github.com/JVHBO/teco-releases/releases/tag/v0.9.2',
+    items: [
+      '47% mais leve para abrir na Web e no 4G: download compacto em ~419 KB (Brotli) removendo fontes extras e overhead de base64.',
+      'Zero engasgos ao abrir o jogo: ícones 3D das bolinhas agora são gerados sob demanda com cache.',
+      'Menos VRAM e CPU no celular: giz escalado por qualidade, esferas otimizadas, zero upload de partículas em repouso e zero varredura DOM no gameplay.',
+    ],
+  },
+  {
     tag: 'v0.9.0',
     title: 'Skills com Nível, 3 Melhorias na Loja, Status das Bolinhas & Dinos Míticos Únicos',
     date: '2026-11-28T06:05:09Z',
@@ -156,7 +167,7 @@ function render() {
   for (let i = 0; i < visibleCount; i++) {
     listEl.appendChild(buildEntry(releases[i], i === 0));
   }
-  if (releases[0]?.tag && versionPill && versionPill.textContent === 'Web') {
+  if (releases[0]?.tag && versionPill && !document.querySelector('#stage.playing')) {
     versionPill.textContent = releases[0].tag;
   }
   if (toggleBtn) {
