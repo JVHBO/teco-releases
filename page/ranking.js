@@ -36,7 +36,7 @@ function renderMe(me, totalPlayers) {
   if (!name) {
     const local = localPlayerStats();
     const extra = local.cash || local.marbles
-      ? ` Você já tem <strong>${money(local.cash)}</strong> e <strong>${num(local.marbles)}</strong> bolinhas salvas neste navegador.`
+      ? ` Você já tem <strong>${money(local.cash)}</strong> e <strong>${num(local.marbles)}</strong> ${local.marbles === 1 ? 'bolinha salva' : 'bolinhas salvas'} neste navegador.`
       : '';
     meEl.innerHTML = `<div class="rme-guest">
       <div><strong>Entre no Ranking Global!</strong><span>Defina um username para aparecer na tabela e sincronizar seu progresso.${extra}</span></div>
@@ -89,8 +89,9 @@ function renderTable(data) {
   } else {
     bodyEl.innerHTML = items.map((it) => {
       const isMe = myName && it.name.toLowerCase() === myName;
-      const badge = it.rank === 1 ? '🥇' : it.rank === 2 ? '🥈' : it.rank === 3 ? '🥉' : `#${it.rank}`;
-      return `<tr class="${isMe ? 'is-me' : ''}">
+      const badge = it.rank <= 3 ? `${it.rank}º` : `#${it.rank}`;
+      const rankCls = it.rank <= 3 ? ` rank-${it.rank}` : '';
+      return `<tr class="${isMe ? 'is-me' : ''}${rankCls}">
         <td class="col-pos">${badge}</td>
         <td class="col-user"><strong>@${esc(it.name)}</strong>${isMe ? '<span class="me-tag">você</span>' : ''}</td>
         <td class="col-num${currentBy === 'cash' ? ' col-active' : ''}">${money(it.cash)}</td>

@@ -5,6 +5,7 @@ import './ranking.js';
 import './chat.js';
 import './changelog.js';
 const stage = document.querySelector('#stage');
+const gameViewport = document.querySelector('#game-viewport');
 const launcher = document.querySelector('#launch');
 const play = document.querySelector('#play');
 const status = document.querySelector('#status');
@@ -17,7 +18,15 @@ async function openGame(previous) {
   play.disabled = true;
   report('Abrindo o jogo…');
   let account;
-  try {account=await gameAccount(!previous);} catch(e){play.disabled=false;switching=false;report(e.message);return;}
+  try {
+    account = await gameAccount(!previous);
+  } catch (e) {
+    if (!previous) void leaveFullscreen();
+    play.disabled = false;
+    switching = false;
+    report(e.message);
+    return;
+  }
   const frame = document.createElement('iframe');
   frame.title = 'TECO! Bolinha de Gude Arcade';
   frame.allow = 'fullscreen; autoplay; gamepad';
@@ -34,7 +43,10 @@ async function openGame(previous) {
     window.clearTimeout(timer);
     frame.remove();
     if(previous) previous.inert=false;
-    else launcher.hidden = false;
+    else {
+      launcher.hidden = false;
+      void leaveFullscreen();
+    }
     switching=false;
     play.disabled = false;
     report('O jogo não abriu. Confira a conexão e tente outra vez.');
@@ -45,7 +57,7 @@ async function openGame(previous) {
   async function mostrarQuandoPronto() {
     const end = Date.now() + 25000;
     while (frame.isConnected && Date.now() < end) {
-      if (frame.contentDocument?.querySelector('#first-language:not(.hidden), #first-region:not(.hidden), .screen-title [data-action="play"], .screen-options')) {
+      if (frame.contentDocument?.querySelector('#studio-intro:not([hidden]), #first-language:not(.hidden), #first-region:not(.hidden), .screen-title [data-action="play"], .screen-options')) {
         window.clearTimeout(timer);
         const version = frame.contentDocument.querySelector('meta[name="application-version"]')?.content
           || frame.contentDocument.querySelector('.footnote')?.textContent?.match(/v\d+\.\d+\.\d+/)?.[0];
@@ -66,10 +78,20 @@ async function openGame(previous) {
     }
     if (frame.isConnected) failed();
   }
-  stage.prepend(frame);
+  gameViewport.prepend(frame);
   void mostrarQuandoPronto();
 }
-play.addEventListener('click',()=>openGame(null));
+function launchFromPage(event) {
+  const touch = event.pointerType === 'touch' || isTouchPlayer();
+  if (!touch && event.currentTarget !== play) return;
+  event.preventDefault();
+  // O navegador só libera tela cheia durante o toque, antes da consulta da conta.
+  if (touch) void enterFullscreen(true);
+  if (!play.disabled) void openGame(null);
+  else activeFrame?.focus();
+}
+play.addEventListener('click', launchFromPage);
+document.querySelectorAll('[data-nav="jogo"]').forEach(link => link.addEventListener('click', launchFromPage));
 window.addEventListener('message',event=>{
   if(event.origin !== location.origin || event.source !== activeFrame?.contentWindow || event.data?.type!=='teco-reload-language' || switching) return;
   switching=true;
@@ -77,52 +99,44 @@ window.addEventListener('message',event=>{
 });
 const full = document.querySelector('#full');
 const exitFull = document.querySelector('#exit-full');
-const isCoarse = () => window.matchMedia?.('(pointer: coarse)').matches;
+const isTouchPlayer = () => window.matchMedia('(pointer: coarse)').matches
+  || (navigator.maxTouchPoints > 0 && window.matchMedia('(max-width: 960px), (max-height: 600px)').matches);
 
 function setMobileFull(on) {
   stage.classList.toggle('mobile-full', on);
   document.body.classList.toggle('is-mobile-full', on);
-  if (exitFull) exitFull.hidden = !on && !document.fullscreenElement;
-}
-
-function syncFullUi() {
-  const nativeOn = document.fullscreenElement === stage;
-  const mobileOn = stage.classList.contains('mobile-full');
-  if (exitFull) exitFull.hidden = !(nativeOn || mobileOn);
-  if (!nativeOn && !mobileOn) {
+  exitFull.hidden = !on;
+  if (!on) {
+    stage.classList.remove('landscape-game');
     try { screen.orientation?.unlock?.(); } catch {}
   }
 }
 
-document.addEventListener('fullscreenchange', syncFullUi);
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) setMobileFull(false);
+});
 
-async function enterFullscreen() {
-  if (document.fullscreenEnabled && typeof stage.requestFullscreen === 'function') {
-    try {
-      await Promise.race([
-        stage.requestFullscreen(),
-        new Promise((resolve) => setTimeout(resolve, 250)),
-      ]);
-      if (document.fullscreenElement === stage) {
-        if (isCoarse()) {
-          try { await screen.orientation?.lock?.('landscape'); } catch {}
-        }
-        syncFullUi();
-        return;
-      }
-    } catch {
-      // iOS Safari e webviews mobile bloqueiam requestFullscreen em <div>; usa modo tela cheia CSS
-    }
-  }
+async function enterFullscreen(touch = isTouchPlayer()) {
+  stage.classList.toggle('landscape-game', touch);
   setMobileFull(true);
+  if (!document.fullscreenEnabled || !stage.requestFullscreen || document.fullscreenElement === stage) return;
+  try {
+    await stage.requestFullscreen({ navigationUI: 'hide' });
+  } catch { return; } // O palco já ocupa a janela quando a API é indisponível.
+  if (!stage.classList.contains('mobile-full')) {
+    if (document.fullscreenElement === stage) await document.exitFullscreen().catch(() => {});
+    return;
+  }
+  if (touch && document.fullscreenElement === stage) {
+    try { await screen.orientation?.lock?.('landscape'); } catch { /* rotação visual pelo CSS */ }
+  }
 }
 
 async function leaveFullscreen() {
-  if (document.fullscreenElement) {
+  setMobileFull(false);
+  if (document.fullscreenElement === stage) {
     try { await document.exitFullscreen(); } catch {}
   }
-  setMobileFull(false);
-  syncFullUi();
 }
 
 full?.addEventListener('click', () => {
@@ -150,7 +164,7 @@ function syncThemeUi() {
     themeBtn.textContent = isDay ? '🌙' : '☀';
     themeBtn.title = isDay ? 'Mudar para tema escuro (Noite na Calçada)' : 'Mudar para tema claro (Dia na Calçada)';
   }
-  if (themeMeta) themeMeta.setAttribute('content', isDay ? '#f2ece0' : '#0d1117');
+  if (themeMeta) themeMeta.setAttribute('content', isDay ? '#f2efe6' : '#0c0b12');
 }
 syncThemeUi();
 themeBtn?.addEventListener('click', () => {

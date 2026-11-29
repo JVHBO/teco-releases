@@ -12,7 +12,7 @@ const countEl = document.querySelector('#chat-count');
 
 const MAX_LEN = 220;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
-const palette = ['#1d6f5f', '#b45309', '#1d4ed8', '#9d174d', '#6d28d9', '#0f766e', '#b91c1c', '#3f6212'];
+const palette = ['var(--u0)', 'var(--u1)', 'var(--u2)', 'var(--u3)', 'var(--u4)', 'var(--u5)', 'var(--u6)', 'var(--u7)'];
 
 function colorOf(name) {
   let h = 0;

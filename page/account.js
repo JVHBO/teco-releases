@@ -105,7 +105,7 @@ export const ready = restore().finally(() => {
   try { dismissed = !!sessionStorage.getItem(welcomeKey); } catch {}
   if (!dismissed && !panel.open) {
     setTimeout(() => {
-      if (!player && !panel.open) openAccountModal();
+      if (!player && !document.querySelector('#play').disabled && !document.querySelector('dialog[open]')) openAccountModal();
     }, 260);
   }
 });
